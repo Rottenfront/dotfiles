@@ -147,7 +147,7 @@ Item {
 
             onActivated: {
                 root.close()
-                proc.exec(["quickshell", "-p", Config.lockScreen])
+                proc.exec(["quickshell", "--no-duplicate", "-p", Config.lockScreen])
             }
         }
         PowerOrb {

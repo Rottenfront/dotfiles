@@ -15,8 +15,9 @@ set -x MANPAGER "sh -c 'col -bx | bat -l man -p'"
 
 any-nix-shell fish --info-right | source
 
-if status is-login
-    if not set -q TMUX; and uwsm check may-start
-        exec uwsm start hyprland-uwsm.desktop
-    end
+if status is-interactive; and command -q zoxide
+    # Track directory changes instead of running a hook at every prompt.
+    zoxide init fish --hook pwd | source
+    # Keep habitual cd typing while offering one-letter jumps with z.
+    abbr --add -- cd z
 end

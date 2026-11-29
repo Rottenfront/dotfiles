@@ -14,6 +14,8 @@
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
     PROTON_ENABLE_WAYLAND = "1";
     NIXOS_OZONE_WL = "1";
+    PDFCRAFT_WAYLAND = "1";
+    WORDCRAFT_WAYLAND = "1";
   };
 
   home.packages = with pkgs; [
@@ -37,6 +39,20 @@
   };
 
   services.hyprpolkitagent.enable = true;
+  services.hypridle = {
+    enable = true;
+    systemdTarget = "graphical-session.target";
+    settings = {
+      general = {
+        lock_cmd = "${lib.getExe config.programs.quickshell.package} --no-duplicate -p ${lib.escapeShellArg "${config.xdg.configHome}/quickshell/Lock.qml"}";
+        before_sleep_cmd = "${pkgs.systemd}/bin/loginctl lock-session";
+        # Quickshell is not auto-detected: wait for Hyprland's lock notification.
+        inhibit_sleep = 3;
+      };
+      # Hypridle requires a listener; empty actions leave idle behavior unchanged.
+      listener = [ { timeout = 3600; } ];
+    };
+  };
   services.hyprpaper = {
     enable = true;
     settings = {

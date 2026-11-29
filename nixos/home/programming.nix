@@ -89,6 +89,11 @@
             tcolorbox
             pdfcol
 
+            booktabs
+            enumitem
+            ragged2e
+            caption
+
             # TikZ
             tikzfill
 

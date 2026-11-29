@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import qs.config
 import qs.components
 import qs.theme
 
@@ -39,6 +40,15 @@ ColumnLayout {
         columnSpacing: Theme.spacingSection
         columns: 2
         rowSpacing: Theme.spacingSection
+
+        ActionButton {
+            Layout.columnSpan: 2
+            buttonColor: Theme.secondary_container
+            icon: "󰌾"
+            label: "Lock"
+
+            onClicked: root.commandRequested(["quickshell", "--no-duplicate", "-p", Config.lockScreen])
+        }
 
         ActionButton {
             buttonColor: Theme.error_container

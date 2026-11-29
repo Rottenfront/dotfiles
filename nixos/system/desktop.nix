@@ -8,6 +8,7 @@
   };
 
   security.rtkit.enable = true;
+  security.pam.services.swaylock = { };
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -15,7 +16,16 @@
     pulse.enable = true;
   };
 
-  services.getty.autologinUser = "rtfr";
+  services.getty.autologinUser = null;
+
+  services.greetd = {
+    enable = true;
+    useTextGreeter = true;
+    settings.default_session = {
+      user = "greeter";
+      command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd '${pkgs.uwsm}/bin/uwsm start hyprland.desktop'";
+    };
+  };
 
   services = {
     udisks2 = {

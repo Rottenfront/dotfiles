@@ -22,7 +22,8 @@ QtObject {
         })
     readonly property int criticalNotificationTimeout: 10000
     readonly property string dateTimeFormat: "d MMM yyyy | hh:mm:ss"
-    readonly property string lockScreen: Quickshell.env("HOME") + "/.config/quickshell/Lock.qml"
+    readonly property string lockPamService: "swaylock"
+    readonly property string lockScreen: Quickshell.shellPath("Lock.qml")
     readonly property int minimumWorkspacePages: 20
     readonly property int notificationTimeout: 5000
     readonly property int osdTimeout: 1000

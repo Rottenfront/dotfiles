@@ -55,7 +55,6 @@
 
   programs = {
     mangohud.enable = true;
-    vesktop.enable = true;
     lutris.enable = true;
     chromium.enable = true;
     firefox.enable = true;

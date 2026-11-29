@@ -42,6 +42,16 @@ local set_edp = function(disabled, resolution, scale)
     })
 end
 
+local hostname_file = io.open('/proc/sys/kernel/hostname', 'r')
+local is_zenbook = hostname_file and hostname_file:read('*l') == 'zenbook'
+if hostname_file then hostname_file:close() end
+
+local restart_display_power = function()
+    if is_zenbook then
+        hl.exec_cmd('systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart zenbook-display-power.service')
+    end
+end
+
 hl.on("hyprland.start", (function()
     --- Software
     hl.exec_cmd("hyprpolkitagent")
@@ -49,10 +59,15 @@ hl.on("hyprland.start", (function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd(
         "systemctl --user import-environment WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE DISPLAY XDG_CURRENT_DESKTOP && systemctl --user restart cliphist.service cliphist-images.service")
+    restart_display_power()
 end
 ))
 
 set_edp(false, '2880x1800@60', '1.5')
+
+-- Reapply after a config reload or panel re-enable, including after docking.
+hl.on('config.reloaded', restart_display_power)
+hl.on('monitor.added', restart_display_power)
 
 hl.config({
     animations = {
@@ -181,6 +196,7 @@ hl.bind(mod .. mod2 .. "V", (hl.dsp.exec_cmd('qs ipc call musicVis toggle')))
 hl.bind(mod .. "V", (hl.dsp.exec_cmd('qs ipc call clipboard toggle')))
 hl.bind(mod .. "N", (hl.dsp.exec_cmd('qs ipc call notifications toggle')))
 hl.bind(mod .. "M", (hl.dsp.exec_cmd('qs ipc call music toggle')))
+hl.bind(mod .. mod3 .. "L", (hl.dsp.exec_cmd('qs --no-duplicate -p ~/.config/quickshell/Lock.qml')))
 hl.bind(mod .. "T", (hl.dsp.exec_cmd('ghostty')))
 hl.bind(mod .. mod2 .. "T", (hl.dsp.exec_cmd('ghostty -e tmux')))
 hl.bind(mod .. mod2 .. "N", (hl.dsp.exec_cmd('neovide')))

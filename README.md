@@ -20,6 +20,32 @@ Run `nixos-prune-generations` to delete system profile generations older than
 the running system, then `nix-purge-orphans` to reclaim unreferenced store paths.
 Pruning removes old rollback entries. Other profiles and GC roots remain intact.
 
+## Zenbook power
+
+`nixos/zenbook.nix` uses asusd's Balanced profile with `BalancePower` CPU
+preference on AC and Quiet with `Power` on battery. For light work, start with
+these defaults, moderate panel brightness, and 60 Hz. The 80% charging limit
+protects battery longevity; it does not reduce the power needed to run the laptop.
+
+The Hyprland configuration starts `zenbook-display-power.service` on the Zenbook.
+It listens to UPower events and selects 120 Hz on AC or 60 Hz on battery, including
+at login and after configuration reloads. It preserves the internal panel's
+current resolution and layout and leaves external displays alone. Existing
+Super+Ctrl+F1/F2 refresh-rate shortcuts still work until the next power change,
+reload, or monitor connection. A disabled internal panel stays disabled.
+If the current resolution has no matching refresh-rate mode, it stays unchanged;
+the panel's native 2880×1800 resolution supports both rates.
+
+After rebuilding NixOS, run `hyprctl reload` to start the display service in the
+current session. Inspect it with
+`systemctl --user status zenbook-display-power.service`.
+
+`scripts/zenbook_power.sh` provides manual CPU/power caps. Its `notes` mode requests
+5 W and caps clocks at 1.2 GHz, so use it only if its responsiveness is acceptable.
+Prefer comparing actual battery discharge over several minutes of the same
+workload before deciding that a lower clock cap saves energy. asusd can replace
+the script's CPU energy preference on a profile or power-source change.
+
 ## Structure
 
 There are:

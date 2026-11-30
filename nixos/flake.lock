@@ -139,24 +139,6 @@
         "type": "github"
       }
     },
-    "flake-utils_2": {
-      "inputs": {
-        "systems": "systems_2"
-      },
-      "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -216,8 +198,7 @@
         "cintec": "cintec",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "wlctl": "wlctl",
-        "zapret": "zapret"
+        "wlctl": "wlctl"
       }
     },
     "rust-overlay": {
@@ -256,21 +237,6 @@
         "type": "github"
       }
     },
-    "systems_2": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
     "wlctl": {
       "inputs": {
         "nixpkgs": [
@@ -288,79 +254,6 @@
       "original": {
         "owner": "aashish-thapa",
         "repo": "wlctl",
-        "type": "github"
-      }
-    },
-    "zapret": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "zapret-hostlists": "zapret-hostlists",
-        "zapret-linux-src": "zapret-linux-src",
-        "zapret-strategies-src": "zapret-strategies-src"
-      },
-      "locked": {
-        "lastModified": 1787140640,
-        "narHash": "sha256-3A7VUQjm07IFzhDqB//MiT4MqNF3IgfAUKpD7dg9lec=",
-        "owner": "novvux",
-        "repo": "zapret-discord-youtube-nix.flake",
-        "rev": "bede0be1a5e983a983a30672782df6f8a554e125",
-        "type": "github"
-      },
-      "original": {
-        "owner": "novvux",
-        "repo": "zapret-discord-youtube-nix.flake",
-        "type": "github"
-      }
-    },
-    "zapret-hostlists": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1784196819,
-        "narHash": "sha256-uW7snzsYFX856R1f2zg4JvSQVeevgjioSccjzpgED5o=",
-        "owner": "azzimoda",
-        "repo": "zapret-lists",
-        "rev": "e5da5eb674bf00062d657dac5fe6b78a9a13066a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "azzimoda",
-        "repo": "zapret-lists",
-        "type": "github"
-      }
-    },
-    "zapret-linux-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1785361086,
-        "narHash": "sha256-WZyMMEp8hASHELlduqEJTcgazUrgDsbuM388FfmHqL0=",
-        "owner": "Sergeydigl3",
-        "repo": "zapret-discord-youtube-linux",
-        "rev": "2136b8199474233f8018bc696fa97ef5d49320ff",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Sergeydigl3",
-        "repo": "zapret-discord-youtube-linux",
-        "type": "github"
-      }
-    },
-    "zapret-strategies-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779984366,
-        "narHash": "sha256-6C70PGXROHvI+I4fR75r0xUEUU/v8tWpsiAJ7hVWX4s=",
-        "owner": "Flowseal",
-        "repo": "zapret-discord-youtube",
-        "rev": "ef19845a801e4e743f7bdfdbd58f9745c6adbd60",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Flowseal",
-        "repo": "zapret-discord-youtube",
-        "rev": "ef19845a801e4e743f7bdfdbd58f9745c6adbd60",
         "type": "github"
       }
     }

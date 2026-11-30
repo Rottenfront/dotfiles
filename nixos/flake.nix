@@ -9,10 +9,6 @@
       url = "github:Traciges/Ayuz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zapret = {
-      url = "github:novvux/zapret-discord-youtube-nix.flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     artcraft = {
       url = "github:devitek/artcraft-nixos";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -40,7 +36,6 @@
 
     let
       commonModules = [
-        inputs.zapret.nixosModules.default
         inputs.bootvine.nixosModules.default
         inputs.artcraft.nixosModules.default
         home-manager.nixosModules.home-manager

@@ -16,6 +16,10 @@ Fish's `config.fish` sources sibling files for toolchain paths (`toolchain.fish`
 media functions (`media.fish`), terminal aliases (`terminal.fish`), and Nix commands
 (`nix.fish`). Only `config.fish` needs linking; it resolves its symlink to find them.
 
+For local environment variables, create or edit `fish/.env.fish` (ignored by Git).
+Use Fish syntax, for example `set -gx API_TOKEN "your-token"`. This optional file
+loads last, so its values override defaults. Open a new Fish shell to load changes.
+
 Run `nixos-prune-generations` to delete system profile generations older than
 the running system, then `nix-purge-orphans` to reclaim unreferenced store paths.
 Pruning removes old rollback entries. Other profiles and GC roots remain intact.

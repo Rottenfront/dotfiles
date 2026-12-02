@@ -25,6 +25,10 @@
       url = "github:PepsiCommunity/cintec";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zapret = {
+      url = "github:novvux/zapret-discord-youtube-nix.flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -36,6 +40,7 @@
 
     let
       commonModules = [
+        inputs.zapret.nixosModules.default
         inputs.bootvine.nixosModules.default
         inputs.artcraft.nixosModules.default
         home-manager.nixosModules.home-manager

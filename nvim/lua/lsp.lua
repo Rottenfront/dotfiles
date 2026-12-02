@@ -73,6 +73,7 @@ require('languages.haskell')
 require('languages.python')
 require('languages.rust')
 require('languages.tex')
+require('languages.systemverilog')
 
 lspconfig('jsonls', {
     cmd = { 'vscode-json-language-server', '--stdio' }
@@ -84,11 +85,6 @@ lspconfig('ocamllsp', {
 
 lspconfig('lua_ls', {
     cmd = { "lua-language-server" }
-})
-
-lspconfig('svls', {
-    cmd = { 'svls' },
-    filetypes = { 'verilog', 'systemverilog' }
 })
 
 -----------------------------------------------------------
@@ -161,43 +157,54 @@ cmp.setup({
 })
 
 
-require('nvim-treesitter').setup({
-    ensure_installed = {
-        "bash",
-        "c",
-        "cmake",
-        "cpp",
-        "haskell",
-        "json",
-        "latex",
-        "lua",
-        "ocaml",
-        "python",
-        "qml",
-        "rust",
-        "toml",
-        "typst",
-        "vim",
-        "yaml",
-    },
-    auto_install = true,
-    highlight = {
-        enable = true,
-        additional_vim_regex_highlighting = false,
-    },
-    indent = {
-        enable = true,
-    },
-    incremental_selection = {
-        enable = true,
-        keymaps = {
-            init_selection = "<C-space>",
-            node_incremental = "<C-space>",
-            scope_incremental = "<C-s>",
-            node_decremental = "<M-space>",
-        },
-    },
+local treesitter = require('nvim-treesitter')
+treesitter.setup({})
+vim.treesitter.language.register('systemverilog', { 'verilog', 'systemverilog' })
+
+local function start_treesitter(buf)
+    if not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].buftype ~= '' then
+        return
+    end
+    local lang = vim.treesitter.language.get_lang(vim.bo[buf].filetype)
+    if lang and pcall(vim.treesitter.start, buf, lang) then
+        if vim.treesitter.query.get(lang, 'indents') then
+            vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
+    end
+end
+
+autocmd('FileType', {
+    group = vim.api.nvim_create_augroup('TreesitterStart', { clear = true }),
+    callback = function(args) start_treesitter(args.buf) end,
 })
+
+treesitter.install({
+    "bash",
+    "c",
+    "cmake",
+    "cpp",
+    "haskell",
+    "json",
+    "latex",
+    "lua",
+    "ocaml",
+    "python",
+    "qmljs",
+    "rust",
+    "systemverilog",
+    "toml",
+    "typst",
+    "vim",
+    "yaml",
+}):await(vim.schedule_wrap(function(err)
+    if err then
+        vim.notify(tostring(err), vim.log.levels.WARN)
+        return
+    end
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+        start_treesitter(buf)
+    end
+end))
 
 require("nvim-treesitter-textobjects").setup({})
 
@@ -223,15 +230,23 @@ require('conform').setup({
         haskell = { "fourmolu", lsp_format = "fallback" },
         nix = { "nixfmt" },
         tex = { "tex-fmt" },
+        verilog = { "verible" },
+        systemverilog = { "verible" },
     },
     formatters = {
         nixfmt = {
             prepend_flags = { "--width", "100" },
         },
+        verible = {
+            prepend_args = { "--column_limit=100", "--indentation_spaces=4" },
+        },
     },
-    format_on_save = {
+    format_on_save = function(buf)
         -- These options will be passed to conform.format()
-        timeout_ms = 500,
-        lsp_format = "fallback",
-    },
+        local ft = vim.bo[buf].filetype
+        return {
+            timeout_ms = (ft == 'verilog' or ft == 'systemverilog') and 2000 or 500,
+            lsp_format = "fallback",
+        }
+    end,
 })

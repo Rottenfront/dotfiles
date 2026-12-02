@@ -33,14 +33,16 @@ keymap("n", "<leader>li", vim.lsp.buf.implementation, opts)
 keymap("n", "<leader>lr", vim.lsp.buf.references, opts)
 keymap("n", "<leader>ln", vim.lsp.buf.rename, opts)
 keymap("n", "<leader>la", vim.lsp.buf.code_action, opts)
-keymap("n", "<leader>lf", vim.lsp.buf.format, opts)
+keymap("n", "<leader>lf", function()
+    require("conform").format({ lsp_format = "fallback", timeout_ms = 2000 })
+end, opts)
 keymap("n", "<leader>lh", vim.lsp.buf.hover, opts)
 keymap("n", "<leader>ls", vim.lsp.buf.signature_help, opts)
 
 -- Diagnostics
 keymap("n", "[d", vim.diagnostic.goto_prev, opts)
 keymap("n", "]d", vim.diagnostic.goto_next, opts)
-keymap("n", "<leader>ld", vim.diagnostic.open_float, opts)
+keymap("n", "<leader>le", vim.diagnostic.open_float, opts)
 
 -- DAP keymaps
 keymap("n", "<leader>db", "<cmd>DapToggleBreakpoint<cr>", opts)

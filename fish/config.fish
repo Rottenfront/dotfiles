@@ -21,3 +21,8 @@ if status is-interactive; and command -q zoxide
     # Keep habitual cd typing while offering one-letter jumps with z.
     abbr --add -- cd z
 end
+
+# Machine-local environment overrides (ignored by Git).
+if test -f "$config_dir/.env.fish"
+    source "$config_dir/.env.fish"
+end

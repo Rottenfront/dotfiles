@@ -68,7 +68,8 @@
         verilator
         yosys
         iverilog # verilog HDL
-        svls # systemverilog lsp
+        slang-server # SystemVerilog completion, navigation, and diagnostics
+        verible # SystemVerilog formatter
         gtkwave
       ];
 
@@ -149,6 +150,7 @@
 
       # programming tools
       lua-language-server
+      tree-sitter # parser generation for nvim-treesitter
       nixfmt
       vscode-json-languageserver
     ];

@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796213132,
-        "narHash": "sha256-L9Qs/JTkL0tZWglvRLuta0ebwvHB9WmUS6eQMM6R1VI=",
+        "lastModified": 1796378751,
+        "narHash": "sha256-id/ob/jAAMWaZil2LNd2Xeptm67R9tJRNluMN7yXdGE=",
         "owner": "devitek",
         "repo": "artcraft-nixos",
-        "rev": "6952a4150623dd0866aec73c3a4fbcf933c136ab",
+        "rev": "4e52a9d7b6fe1915eb4901ac92154fce48019a1b",
         "type": "github"
       },
       "original": {
@@ -52,11 +52,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796147230,
-        "narHash": "sha256-/NSeY86iNbPc3mBCgr+egDb1Nm48Coz4Uyy+hHyIodo=",
+        "lastModified": 1796242872,
+        "narHash": "sha256-pG3ZNAY7Ykp6zJqF9mZpTuLOSLmOqwjK5u0nFeFs4H8=",
         "ref": "refs/heads/main",
-        "rev": "96fd38e7edd9664b87f1eadc89783d087a299c8a",
-        "revCount": 171,
+        "rev": "1859abddbea460686ce12e84581a3ef2116190fe",
+        "revCount": 195,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/bootvine"
       },
@@ -164,15 +164,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796206379,
-        "narHash": "sha256-Z+u6dgTfVBXKv9xWGMzQif/OOcCyhJhVuqHYYIzYuA0=",
+        "lastModified": 1796067365,
+        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "295f61acff826eaff102259e13a929d6d35bea12",
+        "rev": "475da2fb56cd614867ca5609822d0423463df245",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
+        "ref": "release-26.11",
         "repo": "home-manager",
         "type": "github"
       }
@@ -194,16 +195,16 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796087880,
-        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-unstable",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }

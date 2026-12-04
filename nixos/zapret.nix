@@ -1,9 +1,14 @@
-{ inputs, config, pkgs, ... }:
+{
+  inputs,
+  config,
+  pkgs,
+  ...
+}:
 
 {
   services.zapret-discord-youtube = {
     enable = true;
-    strategy = "general_alt12.bat";
+    strategy = "general_alt11_onetrust.bat";
 
     fakeFiles = {
       "tls_clienthello_www_onetrust_com.bin" = pkgs.fetchurl {

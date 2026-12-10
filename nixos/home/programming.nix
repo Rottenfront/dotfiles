@@ -79,11 +79,15 @@
             latexmk
 
             # languages
+            beamer
             fontspec
             unicode-math
             lualatex-math
             babel-russian
             hyphen-russian
+            polyglossia
+
+            extsizes
 
             # decorations
             titlesec

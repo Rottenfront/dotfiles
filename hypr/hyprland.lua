@@ -48,7 +48,8 @@ if hostname_file then hostname_file:close() end
 
 local restart_display_power = function()
     if is_zenbook then
-        hl.exec_cmd('systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart zenbook-display-power.service')
+        hl.exec_cmd(
+        'systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart zenbook-display-power.service')
     end
 end
 
@@ -198,7 +199,8 @@ hl.bind(mod .. "N", (hl.dsp.exec_cmd('qs ipc call notifications toggle')))
 hl.bind(mod .. "M", (hl.dsp.exec_cmd('qs ipc call music toggle')))
 hl.bind(mod .. mod3 .. "L", (hl.dsp.exec_cmd('qs --no-duplicate -p ~/.config/quickshell/Lock.qml')))
 hl.bind(mod .. "T", (hl.dsp.exec_cmd('ghostty')))
-hl.bind(mod .. mod2 .. "T", (hl.dsp.exec_cmd('ghostty -e tmux')))
+hl.bind(mod .. mod2 .. "T", (hl.dsp.exec_cmd('thunar')))
+hl.bind(mod .. mod2 .. "E", (hl.dsp.exec_cmd('throne')))
 hl.bind(mod .. mod2 .. "N", (hl.dsp.exec_cmd('neovide')))
 hl.bind(mod .. mod2 .. "B", (hl.dsp.exec_cmd('firefox')))
 hl.bind(mod .. mod2 .. "I", (hl.dsp.exec_cmd('chrome')))

@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export WINEPREFIX="${TFLEX_PREFIX:-$HOME/Games/tflex-cad17}"
+export PROTONPATH="${TFLEX_PROTON_PATH:-$HOME/.steam/steam/compatibilitytools.d/GE-Proton11-17-x86_64}"
+# T-FLEX's official Wine launcher uses these Mesa versions. Keep them on DOCs
+# too, so CAD processes started by the DOCs integration inherit the same values.
+export MESA_GL_VERSION_OVERRIDE="${MESA_GL_VERSION_OVERRIDE:-3.3}"
+export MESA_GLSL_VERSION_OVERRIDE="${MESA_GLSL_VERSION_OVERRIDE:-330}"
+locale_archive="$HOME/.local/share/tflex17/locales/lib/locale/locale-archive"
+if [[ -r "$locale_archive" ]]; then
+    target_locale="${TFLEX_LOCALE:-ru_RU.UTF-8}"
+    if [[ "${LOCALE_ARCHIVE_2_27:-}" != "$locale_archive" || "${LC_ALL:-}" != "$target_locale" || "${LANG:-}" != "$target_locale" || "${HOST_LC_ALL:-}" != "$target_locale" ]]; then
+        exec env LOCALE_ARCHIVE="$locale_archive" LOCALE_ARCHIVE_2_27="$locale_archive" LANG="$target_locale" LC_ALL="$target_locale" HOST_LC_ALL="$target_locale" bash "$0" "$@"
+    fi
+fi
+export GAMEID=tflex-cad17
+export PROTON_USE_WINED3D="${PROTON_USE_WINED3D:-1}"
+export PROTON_ENABLE_WAYLAND=0
+export PROTON_USE_WAYLAND=0
+export PROTONFIXES_DISABLE=1
+export PROTON_USE_XALIA=0
+export WINEDEBUG="${WINEDEBUG:--all}"
+export WINEDLLOVERRIDES='winemenubuilder.exe=d'
+mode="${1:-cad}"
+if [[ $# -gt 0 ]]; then shift; fi
+case "$mode" in
+    cad) exe="$WINEPREFIX/drive_c/Program Files/T-FLEX CAD 17/Program/TFlexCad.exe" ;;
+    docs) exe="$WINEPREFIX/drive_c/Program Files (x86)/T-FLEX DOCs 17/Program/TFlex.DOCs.Client.exe" ;;
+    winecfg) exec umu-run winecfg "$@" ;;
+    run) exec umu-run "$@" ;;
+    *) printf 'Usage: tflex17 [cad|docs|winecfg|run EXE] [arguments...]\n' >&2; exit 2 ;;
+esac
+if [[ ! -f "$exe" ]]; then
+    printf 'Executable not found: %s\n' "$exe" >&2
+    exit 1
+fi
+systemctl --user start tflex-license-manager.service
+mkdir -p "$WINEPREFIX/logs"
+cd "$(dirname "$exe")"
+exec umu-run "$exe" "$@" >>"$WINEPREFIX/logs/$mode.log" 2>&1

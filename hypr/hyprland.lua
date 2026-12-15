@@ -49,7 +49,7 @@ if hostname_file then hostname_file:close() end
 local restart_display_power = function()
     if is_zenbook then
         hl.exec_cmd(
-        'systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart zenbook-display-power.service')
+            'systemctl --user import-environment HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY && systemctl --user restart zenbook-display-power.service')
     end
 end
 
@@ -305,18 +305,18 @@ hl.window_rule({
     name = "fix-xwayland-drags",
     no_focus = true
 })
+
 hl.window_rule({
-    border_size = 0,
-    float = true,
-    fullscreen = true,
-    match = {
-        class = "gamescope"
-    },
-    name = "gamescope fixes",
+    name = "overwatch-tearing",
+    match = { class = "steam_app_2357570" },
+    immediate = true,
     no_anim = true,
     no_shadow = true,
-    rounding = 0
+    rounding = 0,
+    fullscreen = true,
+    border_size = 0,
 })
+
 hl.window_rule({
     float = true,
     match = {

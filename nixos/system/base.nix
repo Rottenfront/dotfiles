@@ -26,6 +26,20 @@
   # Use latest kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  swapDevices = [
+    {
+      device = "/swap/swapfile";
+      size = 16 * 1024;
+    }
+  ];
+
+  # Keep the swapfile in its own Btrfs subvolume so root can be snapshotted.
+  systemd.services.mkswap-swap-swapfile.preStart = ''
+    ${pkgs.systemd}/bin/systemd-tmpfiles --create - <<'EOF'
+    v /swap 0700 root root - -
+    EOF
+  '';
+
   time.timeZone = "Europe/Moscow";
 
   i18n.defaultLocale = "en_US.UTF-8";

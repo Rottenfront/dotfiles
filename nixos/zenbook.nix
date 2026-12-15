@@ -11,7 +11,24 @@
   ];
 
   hardware.cpu.amd.ryzen-smu.enable = false;
-  networking.hostName = "zenbook";
+  networking.hostName = "aorus";
+
+  fileSystems."/".options = [ "compress=zstd:3" ];
+
+  security.pam.loginLimits = [
+    {
+      domain = "rtfr";
+      type = "soft";
+      item = "memlock";
+      value = "unlimited";
+    }
+    {
+      domain = "rtfr";
+      type = "hard";
+      item = "memlock";
+      value = "unlimited";
+    }
+  ];
 
   environment.systemPackages = with pkgs; [
     ryzenadj
@@ -60,11 +77,18 @@
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
-      ExecStart = lib.getExe (pkgs.writeShellApplication {
-        name = "zenbook-display-power";
-        runtimeInputs = [ pkgs.coreutils pkgs.hyprland pkgs.jq pkgs.upower ];
-        text = builtins.readFile ./scripts/zenbook_display_power.sh;
-      });
+      ExecStart = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "zenbook-display-power";
+          runtimeInputs = [
+            pkgs.coreutils
+            pkgs.hyprland
+            pkgs.jq
+            pkgs.upower
+          ];
+          text = builtins.readFile ./scripts/zenbook_display_power.sh;
+        }
+      );
       Restart = "on-failure";
       RestartSec = 2;
     };

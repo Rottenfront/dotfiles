@@ -29,6 +29,11 @@
       url = "github:novvux/zapret-discord-youtube-nix.flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    fastflowlm = {
+      url = "path:/home/rtfr/dotfiles/nix-apps/fastflowlm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

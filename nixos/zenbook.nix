@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -32,6 +33,7 @@
 
   environment.systemPackages = with pkgs; [
     ryzenadj
+    inputs.fastflowlm.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   services.ayuz = {

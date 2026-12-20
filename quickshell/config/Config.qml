@@ -22,6 +22,7 @@ QtObject {
         })
     readonly property int criticalNotificationTimeout: 10000
     readonly property string dateTimeFormat: "d MMM yyyy | hh:mm:ss"
+    readonly property int keyboardPollInterval: 250
     readonly property string lockPamService: "swaylock"
     readonly property string lockScreen: Quickshell.shellPath("Lock.qml")
     readonly property int minimumWorkspacePages: 20

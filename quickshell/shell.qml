@@ -3,13 +3,11 @@ import Quickshell
 import Quickshell.Io
 import qs.modules
 import qs.services as Services
-import qs.theme
 
 ShellRoot {
     id: root
 
     property bool barVisible: true
-    readonly property ControlCenter controlCenter: controlCenterLoader.item as ControlCenter
 
     NotificationWidget {}
     Visualizer {
@@ -20,80 +18,26 @@ ShellRoot {
     MusicPopup {}
     NotificationPanel {}
     ClipboardPicker {}
-    PanelWindow {
-        contentItem.opacity: Theme.windowOpacity
-        id: rootPanel
+    Variants {
+        id: bars
 
-        color: "transparent"
-        exclusionMode: ExclusionMode.Ignore
-        focusable: false
-        implicitHeight: screen.height
-        implicitWidth: screen.width
+        model: Quickshell.screens
 
-        mask: Region {
-            Region {
-                height: topBar.height + Math.min(0, topBar.y)
-                width: topBar.width
-                x: topBar.x
-                y: Math.max(0, topBar.y)
-            }
-            Region {
-                item: root.controlCenter?.visible ? root.controlCenter : null
-            }
-        }
+        BarWindow {
+            required property ShellScreen modelData
 
-        anchors {
-            bottom: true
-            left: true
-            right: true
-            top: true
-        }
-        PanelWindow {
-            contentItem.opacity: Theme.windowOpacity
-            color: "transparent"
-            focusable: false
-            implicitHeight: barVisible ? topBar.height : 0
-            implicitWidth: 0
-            mask: rootPanel.mask
-
-            anchors {
-                top: true
-            }
-        }
-        TopBar {
-            id: topBar
-
-            y: root.barVisible ? 0 : -height
-
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: Theme.durationFade
-                    easing.type: Easing.InOutQuad
-                }
-            }
-            Behavior on y {
-                NumberAnimation {
-                    duration: Theme.durationFade
-                    easing.type: Easing.OutCubic
-                }
-            }
-        }
-        Loader {
-            id: controlCenterLoader
-
-            active: false
-            anchors.fill: parent
-            focus: true
-
-            sourceComponent: ControlCenter {}
+            barVisible: root.barVisible
+            screen: modelData
         }
     }
     IpcHandler {
         function toggle(): void {
-            if (!controlCenterLoader.active)
-                controlCenterLoader.active = true
-            if (root.controlCenter)
-                root.controlCenter.opened = !root.controlCenter.opened
+            const monitorName = Services.Hyprland.focusedMonitor?.name
+            const focusedBar = bars.instances.find(bar => bar.screen?.name === monitorName) ?? bars.instances[0]
+            const openBar = bars.instances.find(bar => bar.controlCenter?.opened)
+            if (openBar && openBar !== focusedBar)
+                openBar.controlCenter.close()
+            focusedBar?.toggleControlCenter()
         }
 
         target: "ctrl"

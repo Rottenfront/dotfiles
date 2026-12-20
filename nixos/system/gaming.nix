@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  boot.kernelModules = [ "ntsync" ];
+
   programs.steam = {
     enable = true;
     protontricks.enable = true;

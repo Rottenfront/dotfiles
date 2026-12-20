@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Wayland
+import qs.config
 
 Singleton {
     id: root
@@ -24,6 +25,7 @@ Singleton {
     property var layers: ({})
     readonly property var monitors: Hyprland.monitors
     property var monitorsInfo: []
+    property var previousKeyboards: []
     property real screenH: focusedMonitor ? focusedMonitor.height : 0
     property real screenScale: focusedMonitor ? focusedMonitor.scale : 1
     property real screenW: focusedMonitor ? focusedMonitor.width : 0
@@ -38,6 +40,7 @@ Singleton {
     property var workspacesInfo: []
 
     signal layoutChanged(string layoutName)
+    signal lockKeysChanged(string message)
     signal stateChanged
 
     // largest window in a workspace
@@ -96,7 +99,7 @@ Singleton {
         return Hyprland.workspaces.values.find(w => w?.id === id)?.lastIpcObject.windows > 0 || false
     }
 
-    function refreshKeyboardLayout() {
+    function refreshKeyboardDevices(): void {
         if (hyprctlDevices.running)
             return
         hyprctlDevices.layoutSnapshot = keyboardName + "\n" + keyboardLayoutRaw
@@ -126,22 +129,46 @@ Singleton {
         getActiveWorkspace.running = true
     }
 
-    function updateKeyboardDevices(devices): void {
-        const keyboards = Array.isArray(devices?.keyboards) ? devices.keyboards.filter(keyboard => typeof keyboard?.active_keymap === "string" && keyboard.active_keymap.trim()) : []
-        const keyboard = keyboards.find(keyboard => keyboard.name === root.keyboardName) || keyboards.find(keyboard => keyboard.main) || keyboards[0]
+    function updateKeyboardLayout(keyboards): void {
+        const layouts = keyboards.filter(keyboard => typeof keyboard?.active_keymap === "string" && keyboard.active_keymap.trim())
+        const keyboard = layouts.find(keyboard => keyboard.name === root.keyboardName) || layouts.find(keyboard => keyboard.main) || layouts[0]
         if (!keyboard)
             return
         keyboardName = keyboard.name || ""
         setKeyboardLayout(keyboard.active_keymap)
     }
 
+    function updateKeyboardLocks(keyboards): void {
+        const keyboard = keyboards.find(keyboard => keyboard?.main) ?? keyboards[0] ?? null
+        const address = keyboard?.address
+        const previous = previousKeyboards.find(device => device && (address ? device.address === address : device.name === keyboard?.name))
+        previousKeyboards = keyboards
+        if (!keyboard || !previous)
+            return
+
+        const changes = []
+        if (typeof keyboard.capsLock === "boolean" && typeof previous.capsLock === "boolean" && keyboard.capsLock !== previous.capsLock)
+            changes.push(keyboard.capsLock ? "Caps Lock On" : "Caps Lock Off")
+        if (typeof keyboard.numLock === "boolean" && typeof previous.numLock === "boolean" && keyboard.numLock !== previous.numLock)
+            changes.push(keyboard.numLock ? "Num Lock On" : "Num Lock Off")
+        if (changes.length > 0)
+            lockKeysChanged(changes.join("\n"))
+    }
+
     // Populate the cached hyprctl state at startup.
     Component.onCompleted: {
         updateAll()
-        refreshKeyboardLayout()
+        refreshKeyboardDevices()
     }
 
-    // process to get keyboard layout
+    Timer {
+        interval: Config.keyboardPollInterval
+        repeat: true
+        running: true
+
+        onTriggered: root.refreshKeyboardDevices()
+    }
+
     Process {
         id: hyprctlDevices
 
@@ -152,12 +179,16 @@ Singleton {
 
         stdout: StdioCollector {
             onStreamFinished: {
-                if (hyprctlDevices.layoutSnapshot !== root.keyboardName + "\n" + root.keyboardLayoutRaw)
+                if (!this.text.trim())
                     return
                 try {
-                    root.updateKeyboardDevices(JSON.parse(this.text))
+                    const devices = JSON.parse(this.text)
+                    const keyboards = Array.isArray(devices?.keyboards) ? devices.keyboards : []
+                    if (hyprctlDevices.layoutSnapshot === root.keyboardName + "\n" + root.keyboardLayoutRaw)
+                        root.updateKeyboardLayout(keyboards)
+                    root.updateKeyboardLocks(keyboards)
                 } catch (err) {
-                    console.error("Failed to parse keyboard layout:", err)
+                    console.error("Failed to read keyboard devices:", err)
                 }
             }
         }
@@ -261,7 +292,7 @@ Singleton {
                 return
             }
             if (event.name === "configreloaded")
-                root.refreshKeyboardLayout()
+                root.refreshKeyboardDevices()
             if (event.name.includes("mon"))
                 Hyprland.refreshMonitors()
             else if (event.name.includes("workspace") || event.name.includes("window"))

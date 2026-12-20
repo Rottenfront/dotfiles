@@ -1,7 +1,5 @@
 # !(env bash)
 
-if [ "$HOSTNAME" = "zenbook" ]; then
-
 MODE=$1
 
 back_freq() {
@@ -54,6 +52,4 @@ elif [ "$MODE" = "high" ]; then
 
 else
     echo "Usage: $0 {notes|low|high}"
-fi
-
 fi

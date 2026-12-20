@@ -9,7 +9,7 @@ PanelWindow {
     contentItem.opacity: Theme.windowOpacity
     id: root
 
-    property string layoutName: ""
+    property string message: ""
 
     WlrLayershell.exclusionMode: ExclusionMode.Ignore
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
@@ -24,6 +24,12 @@ PanelWindow {
     visible: false
 
     mask: Region {}
+
+    function showMessage(message: string): void {
+        root.message = message
+        root.visible = true
+        hideTimer.restart()
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -40,7 +46,7 @@ PanelWindow {
             font.family: Theme.mono
             font.pixelSize: Theme.fontTitle
             horizontalAlignment: Text.AlignHCenter
-            text: root.layoutName
+            text: root.message
             textFormat: Text.PlainText
             width: parent.width - Theme.paddingLarge * 2
             wrapMode: Text.Wrap
@@ -55,9 +61,11 @@ PanelWindow {
     }
     Connections {
         function onLayoutChanged(layoutName: string): void {
-            root.layoutName = layoutName
-            root.visible = true
-            hideTimer.restart()
+            root.showMessage(layoutName)
+        }
+
+        function onLockKeysChanged(message: string): void {
+            root.showMessage(message)
         }
 
         target: Services.Hyprland

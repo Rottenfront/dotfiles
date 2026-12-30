@@ -34,6 +34,16 @@
       url = "path:/home/rtfr/dotfiles/nix-apps/fastflowlm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    mactahoe-icons = {
+      url = "github:vinceliuice/MacTahoe-icon-theme";
+      flake = false;
+    };
+
+    colloid-kde = {
+      url = "github:vinceliuice/Colloid-kde";
+      flake = false;
+    };
+
   };
 
   outputs =

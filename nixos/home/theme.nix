@@ -56,10 +56,18 @@ in
   home.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce qtPlatformTheme;
   systemd.user.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce qtPlatformTheme;
 
+  # MacTahoe uses SVG icons, including in apps whose wrappers omit QtSvg.
+  home.packages = [
+    (lib.getBin pkgs.libsForQt5.qtsvg)
+    pkgs.qt6Packages.qtsvg
+  ];
+
   xdg.configFile."Kvantum/Colloid".source = "${inputs.colloid-kde}/Kvantum/Colloid";
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
+    gtk-theme = colloidGtk.name;
+    icon-theme = iconTheme;
   };
 
   home.pointerCursor = {

@@ -74,29 +74,15 @@
     shell = pkgs.fish;
   };
 
-  environment.systemPackages = with pkgs; [
-    usbutils
-    pciutils
-    lsof
-
-    ntfs3g
-
-    gdu
-
-    yq # yaml queries
-    p7zip
-    wget
-
-    any-nix-shell
-  ];
-
   console = {
     keyMap = "colemak";
   };
 
-  system.stateVersion = "26.11";
+  system.stateVersion = "27.05";
+
   programs.fish.enable = true;
   programs.neovim.enable = true;
+
   programs.artcraft = {
     enable = true;
     apps = [

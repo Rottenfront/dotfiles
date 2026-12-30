@@ -7,12 +7,8 @@
 }:
 
 {
-  imports = [
-    ./shared.nix
-  ];
-
-  hardware.cpu.amd.ryzen-smu.enable = false;
-  networking.hostName = "aorus";
+  hardware.cpu.amd.ryzen-smu.enable = true;
+  networking.hostName = "zenbook";
 
   fileSystems."/".options = [ "compress=zstd:3" ];
 
@@ -33,7 +29,6 @@
 
   environment.systemPackages = with pkgs; [
     ryzenadj
-    inputs.fastflowlm.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   services.ayuz = {
@@ -55,7 +50,7 @@
         platform_profile_linked_epp: true,
         platform_profile_on_battery: Quiet,
         change_platform_profile_on_battery: true,
-        platform_profile_on_ac: Balanced,
+        platform_profile_on_ac: Performance,
         change_platform_profile_on_ac: true,
         profile_quiet_epp: Power,
         profile_balanced_epp: BalancePower,

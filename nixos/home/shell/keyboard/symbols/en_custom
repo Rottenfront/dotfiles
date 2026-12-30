@@ -58,5 +58,10 @@ xkb_symbols "colemak" {
     key <LSGT> { [        minus,   underscore,          endash,           emdash ] };
     key <SPCE> { [        space,        space,           space,     nobreakspace ] };
 
+    // Keep Control active when the Rulemak action temporarily selects Colemak.
+    key <LCTL> {
+        symbols[Group1] = [ Control_L ],
+        actions[Group1] = [ SetMods(modifiers=Control) ]
+    };
     key <RALT> {[  ISO_Level3_Shift  ], type[group1]="ONE_LEVEL" };
 };

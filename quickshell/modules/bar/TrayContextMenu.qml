@@ -21,18 +21,19 @@ PanelWindow {
     }
 
     function open(handle, x, y) {
+        if (!root.screen)
+            return
+
         menuHandle = handle
-        let width = 240
-        let safeX = x - (width / 2)
-        safeX = Math.max(8, Math.min(safeX, Screen.width - width - 8))
-        menuX = safeX
-        menuY = y - 32
+        menuX = Math.max(8, Math.min(x - wrapper.width / 2, root.screen.width - wrapper.width - 8))
+        menuY = y
         hasCurrent = true
     }
 
     WlrLayershell.keyboardFocus: wrapper.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.layer: WlrLayer.Overlay
     color: "transparent"
+    exclusionMode: ExclusionMode.Ignore
 
     mask: Region {
         item: wrapper.visible ? wrapper : null

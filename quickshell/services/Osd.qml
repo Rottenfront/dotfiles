@@ -11,11 +11,17 @@ Singleton {
     property bool volVisible: false
 
     function showBrightness() {
+        if (!Config.brightnessOsdEnabled)
+            return
+
         brightnessVisible = true
         brightnessHideTimer.restart()
     }
 
     function showVolume() {
+        if (!Config.volumeOsdEnabled)
+            return
+
         volVisible = true
         volHideTimer.restart()
     }

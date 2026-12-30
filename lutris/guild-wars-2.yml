@@ -1,0 +1,33 @@
+name: Guild Wars 2
+game_slug: guild-wars-2-addons
+# name: Guild Wars 2 (no addons)
+# game_slug: guild-wars-2
+version: v2.0
+slug: guild-wars-2
+runner: wine
+description: Use the existing GW2 installation and addons with a dedicated Proton prefix.
+notes: Requires Lutris Proton/umu support. No game download or addon installation is performed.
+script:
+  game:
+    exe: /home/rtfr/Games/Guild Wars 2/addons/LOADER_public/Gw2-Simple-Addon-Loader.exe
+    working_dir: /home/rtfr/Games/Guild Wars 2/addons/LOADER_public/
+    prefix: /home/rtfr/Games/gw2-lutris/prefix
+    arch: win64
+  wine:
+    version: GE-Proton11-19
+    dxvk: true
+    fsr: true
+    overrides:
+      d3d11: n,b
+  system:
+    mangohud: true
+    env:
+      PROTONPATH: /home/rtfr/.local/share/Steam/compatibilitytools.d/GE-Proton11-19-x86_64
+      GAMEID: umu-default
+      PROTON_ENABLE_WAYLAND: "1"
+      PROTON_WAYLAND_MONITOR: "HDMI-A-1"
+      WINE_FULLSCREEN_FSR_STRENGTH: "5"
+      WINE_FULLSCREEN_FSR_CUSTOM_MODE: 1920x1080
+  installer:
+    - execute:
+        command: test -f "/home/rtfr/Games/Guild Wars 2/addons/LOADER_public/Gw2-Simple-Addon-Loader.exe"

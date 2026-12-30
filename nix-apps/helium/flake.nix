@@ -1,0 +1,251 @@
+{
+  description = "A Nix flake for the Helium browser";
+
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs =
+    {
+      self,
+      nixpkgs,
+      utils,
+    }:
+    utils.lib.eachSystem [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
+      system:
+      let
+        pkgs = import nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+        };
+
+        versions = {
+          linux = "0.23.4.1";
+          darwin = "0.23.4.1";
+        };
+
+        version = if pkgs.stdenv.hostPlatform.isDarwin then versions.darwin else versions.linux;
+
+        srcs = {
+          x86_64-linux = {
+            url = "https://github.com/imputnet/helium-linux/releases/download/${versions.linux}/helium-${versions.linux}-x86_64_linux.tar.xz";
+            hash = "sha256-Bez6BMWjKXBGFWr8y3LDli0hCPpG2VZjmeA6dj0/0/o=";
+          };
+          aarch64-linux = {
+            url = "https://github.com/imputnet/helium-linux/releases/download/${versions.linux}/helium-${versions.linux}-arm64_linux.tar.xz";
+            hash = "sha256-OnyFcFCY4c+exTlobpVKfqtKsaY5QC0fG9nlJBC7QQ8=";
+          };
+          aarch64-darwin = {
+            url = "https://github.com/imputnet/helium-macos/releases/download/${versions.darwin}/helium_${versions.darwin}_arm64-macos.dmg";
+            hash = "sha256-WM+nPeldCg7oQ2gHl7qpOBm9guM9/0CiZhYvVQ74Uzc=";
+          };
+        };
+
+        helium = pkgs.stdenv.mkDerivation {
+          pname = "helium";
+          inherit version;
+
+          src = pkgs.fetchurl (srcs.${system} or (throw "Unsupported system: ${system}"));
+
+          nativeBuildInputs =
+            with pkgs;
+            [
+              makeWrapper
+            ]
+            ++ pkgs.lib.optionals stdenv.hostPlatform.isLinux [
+              autoPatchelfHook
+              copyDesktopItems
+            ]
+            ++ pkgs.lib.optionals stdenv.hostPlatform.isDarwin [
+              _7zz
+            ];
+
+          unpackCmd = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
+            7zz x $src
+          '';
+
+          buildInputs =
+            with pkgs;
+            pkgs.lib.optionals stdenv.hostPlatform.isLinux [
+              alsa-lib
+              at-spi2-atk
+              at-spi2-core
+              atk
+              cairo
+              cups
+              dbus
+              expat
+              fontconfig
+              freetype
+              gdk-pixbuf
+              glib
+              gtk3
+              libGL
+              libx11
+              libxscrnsaver
+              libxcomposite
+              libxcursor
+              libxdamage
+              libxext
+              libxfixes
+              libxi
+              libxrandr
+              libxrender
+              libxtst
+              libdrm
+              libgbm
+              libpulseaudio
+              libxcb
+              libxkbcommon
+              mesa
+              nspr
+              nss
+              pango
+              pipewire
+              systemd
+              vulkan-loader
+              wayland
+              libxshmfence
+              libuuid
+              kdePackages.qtbase
+            ];
+
+          autoPatchelfIgnoreMissingDeps = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            "libQt6Core.so.6"
+            "libQt6Gui.so.6"
+            "libQt6Widgets.so.6"
+            "libQt5Core.so.5"
+            "libQt5Gui.so.5"
+            "libQt5Widgets.so.5"
+          ];
+
+          dontWrapQtApps = pkgs.stdenv.hostPlatform.isLinux;
+
+          installPhase =
+            if pkgs.stdenv.hostPlatform.isDarwin then
+              ''
+                runHook preInstall
+
+                mkdir -p $out/Applications/Helium.app
+                cp -r Helium.app/. "$out/Applications/Helium.app"
+
+                mkdir -p $out/bin
+                # Override only the browser updater's feed. The shared updates
+                # preference also controls CRLSet, so it must remain available.
+                makeWrapper $out/Applications/Helium.app/Contents/MacOS/Helium $out/bin/helium \
+                  --add-flags "--custom-update-server-url=about:blank"
+
+                runHook postInstall
+              ''
+            else
+              ''
+                runHook preInstall
+
+                mkdir -p $out/bin $out/opt/helium
+                cp -r * $out/opt/helium
+
+                # Let the NixOS loader use the system's drivers when available.
+                makeWrapper $out/opt/helium/helium $out/bin/helium \
+                  --prefix LD_LIBRARY_PATH : "${
+                    pkgs.lib.makeLibraryPath (
+                      with pkgs;
+                      [
+                        libGL
+                        libvdpau
+                        libva
+                        pipewire
+                        alsa-lib
+                        libpulseaudio
+                        vulkan-loader
+                        pciutils
+                      ]
+                    )
+                  }" \
+                  --run 'if [[ ! -d ${pkgs.addDriverRunpath.driverLink}/share/vulkan/icd.d ]]; then
+                    export XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/usr/local/share:/usr/share}:${pkgs.mesa}/share"
+                  fi' \
+                  --suffix VK_ADD_LAYER_PATH : "${pkgs.vulkan-validation-layers}/share/vulkan/explicit_layer.d" \
+                  --prefix QT_PLUGIN_PATH : "${pkgs.kdePackages.qtbase}/${pkgs.kdePackages.qtbase.qtPluginPrefix}" \
+                  --add-flags "--ozone-platform-hint=auto" \
+                  --add-flags "--enable-features=WaylandWindowDecorations"
+
+                # Install icon
+                mkdir -p $out/share/icons/hicolor/256x256/apps
+                cp $out/opt/helium/product_logo_256.png $out/share/icons/hicolor/256x256/apps/helium.png
+
+                runHook postInstall
+              '';
+
+          postFixup = pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
+            # Use the loader that searches the NixOS graphics driver directory.
+            ln -sfT "${pkgs.lib.getLib pkgs.vulkan-loader}/lib/libvulkan.so.1" "$out/opt/helium/libvulkan.so.1"
+          '';
+
+          desktopItems = pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+            (pkgs.makeDesktopItem {
+              name = "helium";
+              exec = "helium %U";
+              icon = "helium";
+              desktopName = "Helium";
+              genericName = "Web Browser";
+              comment = "Private, fast, and honest web browser";
+              categories = [
+                "Network"
+                "WebBrowser"
+              ];
+              terminal = false;
+              mimeTypes = [
+                "text/html"
+                "text/xml"
+                "application/xhtml+xml"
+                "x-scheme-handler/http"
+                "x-scheme-handler/https"
+              ];
+            })
+          ];
+
+          meta = with pkgs.lib; {
+            description = "Private, fast, and honest web browser";
+            homepage = "https://helium.computer/";
+            license = licenses.gpl3Only;
+            platforms = [
+              "x86_64-linux"
+              "aarch64-linux"
+              "aarch64-darwin"
+            ];
+            mainProgram = "helium";
+          };
+        };
+
+        app = {
+          type = "app";
+          program = "${helium}/bin/helium";
+          meta = {
+            inherit (helium.meta)
+              description
+              homepage
+              license
+              platforms
+              ;
+          };
+        };
+      in
+      {
+        packages.default = helium;
+        packages.helium = helium;
+
+        apps.default = app;
+        apps.helium = app;
+
+        devShells.default = pkgs.mkShell {
+          buildInputs = [ helium ];
+        };
+      }
+    )
+    // {
+      overlays.default = final: prev: {
+        helium = self.packages.${prev.stdenv.hostPlatform.system}.default;
+      };
+    };
+}

@@ -8,11 +8,13 @@ QtObject {
     property bool clipboardOpen: false
     property bool musicOpen: false
     property bool notificationsOpen: false
+    property bool routesOpen: false
 
     function closeAll(): void {
         clipboardOpen = false
         musicOpen = false
         notificationsOpen = false
+        routesOpen = false
     }
 
     function toggleClipboard(): void {
@@ -31,5 +33,11 @@ QtObject {
         const open = !notificationsOpen
         closeAll()
         notificationsOpen = open
+    }
+
+    function toggleRoutes(): void {
+        const open = !routesOpen
+        closeAll()
+        routesOpen = open
     }
 }

@@ -13,8 +13,9 @@ if status is-interactive
     alias cp "cp -r"
     alias fetch "git fetch"
     alias jctl "journalctl -p 3 -xb"
+    alias l "eza -al --git-ignore --color=always --group-directories-first --icons=always"
     alias ls "eza -al --color=always --group-directories-first --icons=always"
-    alias lt "eza -aT --color=always --group-directories-first --icons=always"
+    alias lt "eza -aT --git-ignore --color=always --group-directories-first --icons=always"
     alias ns nix-shell
     alias psmem "ps auxf | sort -nr -k 4"
     alias psmem10 "ps auxf | sort -nr -k 4 | head -10"

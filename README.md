@@ -12,6 +12,9 @@ It is not designed to be installed. I just provide it so you can use source code
 These files are maintained separately from Home Manager and are not linked automatically.
 Nix still provides packages, services, session variables, and the custom XKB layouts.
 
+Hyprland's `hyprland.lua` resolves its symlink and loads the display, animation,
+environment, window and workspace, and modifier modules from the same directory.
+
 Fish's `config.fish` sources sibling files for toolchain paths (`toolchain.fish`),
 media functions (`media.fish`), terminal aliases (`terminal.fish`), and Nix commands
 (`nix.fish`). Only `config.fish` needs linking; it resolves its symlink to find them.

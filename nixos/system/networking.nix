@@ -10,4 +10,9 @@
     enable = true;
     tunMode.enable = true;
   };
+
+  services.zapret-discord-youtube = {
+    enable = true;
+    strategy = "general_alt12.bat";
+  };
 }

@@ -68,6 +68,7 @@ PanelWindow {
             root.showMessage(message)
         }
 
+        enabled: Config.keyboardOsdEnabled
         target: Services.Hyprland
     }
 }

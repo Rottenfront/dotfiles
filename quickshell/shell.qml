@@ -18,6 +18,7 @@ ShellRoot {
     MusicPopup {}
     NotificationPanel {}
     ClipboardPicker {}
+    RoutePicker {}
     Variants {
         id: bars
 
@@ -70,6 +71,13 @@ ShellRoot {
         }
 
         target: "clipboard"
+    }
+    IpcHandler {
+        function toggle(): void {
+            Services.Panels.toggleRoutes()
+        }
+
+        target: "routes"
     }
     IpcHandler {
         function close(): void {

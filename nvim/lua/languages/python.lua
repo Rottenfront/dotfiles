@@ -1,7 +1,6 @@
 vim.lsp.config('pyright', {
-    cmd = { 'pyright' },
     settings = {
-        ['pyright'] = {
+        python = {
             analysis = {
                 autoSearchPaths = true,
                 diagnosticMode = "workspace",

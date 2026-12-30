@@ -79,8 +79,14 @@ lspconfig('jsonls', {
     cmd = { 'vscode-json-language-server', '--stdio' }
 })
 
+vim.filetype.add({
+    extension = { re = 'reason', rei = 'reason' },
+})
+
 lspconfig('ocamllsp', {
-    cmd = { 'ocamllsp' }
+    -- Neovim detects .ml, .mli, .mll and .mly as ocaml. The server config
+    -- derives their distinct LSP language IDs from the filename.
+    filetypes = { 'ocaml', 'reason', 'dune' },
 })
 
 lspconfig('lua_ls', {
@@ -216,7 +222,6 @@ local lint = require("lint")
 
 lint.linters_by_ft = {
     rust = { "clippy" },
-    ocaml = { "ocamlmerlin" },
 }
 
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {

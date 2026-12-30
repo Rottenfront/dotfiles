@@ -5,6 +5,7 @@ vim.lsp.config('clangd', {
         "--clang-tidy",
         "--header-insertion=iwyu",
     },
+    filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
 })
 
 vim.lsp.enable('clangd')

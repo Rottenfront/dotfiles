@@ -3,6 +3,8 @@
 {
   users.groups.plugdev = { };
 
+  environment.systemPackages = [ pkgs.vial ];
+
   services.udev = {
     packages = [
       pkgs.usb-blaster-udev-rules
@@ -12,6 +14,8 @@
     extraRules = ''
       # fix for webhid
       SUBSYSTEM=="hidraw", TAG+="uaccess"
+      # Keep the active seat user's ACL effective after the packaged Vial rule.
+      SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{serial}=="*vial:f64c2b3c*", MODE="0660"
     '';
   };
 

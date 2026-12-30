@@ -8,7 +8,7 @@
 {
   home.sessionVariables = {
     QT_QPA_PLATFORM = "wayland:xcb";
-    QT_QPA_PLATFORMTHEME = "qt5ct:qt6ct";
+    QT_STYLE_OVERRIDE = "kvantum";
     SDL_VIDEODRIVER = "wayland,x11";
     QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
     QT_AUTO_SCREEN_SCALE_FACTOR = "1";
@@ -22,6 +22,8 @@
     playerctl
     brightnessctl
 
+    hyprscreenshot
+
     lm_sensors
     wf-recorder
     libnotify
@@ -30,6 +32,7 @@
     gawk
     gnused
     procps
+    thronectl
   ];
 
   services.cliphist = {
@@ -37,8 +40,14 @@
     allowImages = true;
     systemdTargets = [ "graphical-session.target" ];
   };
+  systemd.user.services.cliphist.Service = {
+    ExecStart = lib.mkForce "${lib.getExe' config.services.cliphist.clipboardPackage "wl-paste"} --type text --watch ${lib.getExe config.services.cliphist.package} ${lib.escapeShellArgs config.services.cliphist.extraOptions} store";
+    UMask = "0077";
+  };
+  systemd.user.services.cliphist-images.Service.UMask = "0077";
 
   services.hyprpolkitagent.enable = true;
+
   services.hypridle = {
     enable = true;
     systemdTarget = "graphical-session.target";
@@ -53,6 +62,7 @@
       listener = [ { timeout = 3600; } ];
     };
   };
+
   services.hyprpaper = {
     enable = true;
     settings = {
@@ -66,17 +76,11 @@
       ];
     };
   };
+
   programs.quickshell.enable = true;
   programs.cava.enable = true;
 
-  systemd.user.services.cliphist.Service = {
-    ExecStart = lib.mkForce "${lib.getExe' config.services.cliphist.clipboardPackage "wl-paste"} --type text --watch ${lib.getExe config.services.cliphist.package} ${lib.escapeShellArgs config.services.cliphist.extraOptions} store";
-    UMask = "0077";
-  };
-  systemd.user.services.cliphist-images.Service.UMask = "0077";
-
   xdg.configFile = {
-
     "xkb/symbols/en_custom".source = ./keyboard/symbols/en_custom;
 
     "xkb/symbols/ru_custom".source = ./keyboard/symbols/ru_custom;
@@ -88,12 +92,6 @@
     enable = true;
     # UWSM owns the session and graphical-session.target.
     systemd.enable = false;
-  };
-
-  programs = {
-    hyprshot = {
-      enable = true;
-      saveLocation = "$HOME/Pictures/screenshots";
-    };
+    xwayland.enable = true;
   };
 }

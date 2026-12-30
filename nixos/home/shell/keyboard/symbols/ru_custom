@@ -75,5 +75,10 @@ xkb_symbols "rulemak" {
     key <AB10> { [           slash,        question,       backslash,             bar ] };
 
     key <LSGT> { [ Cyrillic_hardsign, Cyrillic_HARDSIGN,  apostrophe,        quotedbl ] };
+    // Use Colemak for Left Ctrl shortcuts until the key is released.
+    key <LCTL> {
+        symbols[Group1] = [ Control_L ],
+        actions[Group1] = [ { SetMods(modifiers=Control), SetGroup(group=-1) } ]
+    };
     key <RALT> {[  ISO_Level3_Shift  ], type[group1]="ONE_LEVEL" };
 };

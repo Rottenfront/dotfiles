@@ -27,6 +27,9 @@ QtObject {
     readonly property string lockScreen: Quickshell.shellPath("Lock.qml")
     readonly property int minimumWorkspacePages: 20
     readonly property int notificationTimeout: 5000
+    readonly property bool brightnessOsdEnabled: true
+    readonly property bool keyboardOsdEnabled: false
+    readonly property bool volumeOsdEnabled: true
     readonly property int osdTimeout: 1000
     readonly property real powerActionDelay: 0.35
     readonly property string recordingCommand: "nohup wf-recorder -f \"$1/recording_$(date +%Y%m%d_%H%M%S).mp4\" >/dev/null 2>&1 &"

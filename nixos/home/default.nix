@@ -6,20 +6,17 @@
   imports = [
     ./applications.nix
     ./fastfetch.nix
-    ./hyprland.nix
-    ./mime.nix
-    ./programming.nix
-    ./rofi.nix
+    ./programming/mod.nix
+    ./shell/mod.nix
     ./shell.nix
     ./theme.nix
-    ./tmux.nix
+    ./gaming.nix
   ];
 
   home.username = "rtfr";
   home.homeDirectory = "/home/rtfr";
 
-  home.stateVersion = "26.11";
+  home.stateVersion = "27.05";
 
   programs.home-manager.enable = true;
-
 }

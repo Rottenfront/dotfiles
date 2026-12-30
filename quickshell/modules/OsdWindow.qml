@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.components
+import qs.config
 import qs.modules.bar
 import qs.services
 import qs.theme
@@ -15,6 +16,7 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "osd"
     color: "transparent"
+    visible: Config.volumeOsdEnabled || Config.brightnessOsdEnabled
 
     mask: Region {
         Region {

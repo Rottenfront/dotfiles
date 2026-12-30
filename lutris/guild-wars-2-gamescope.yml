@@ -1,0 +1,45 @@
+name: Guild Wars 2
+game_slug: guild-wars-2-addons
+# name: Guild Wars 2 (no addons)
+# game_slug: guild-wars-2
+version: v2.0
+slug: guild-wars-2
+runner: wine
+description: Use the existing GW2 installation and addons with a dedicated Proton prefix.
+notes: Requires Lutris Proton/umu support. No game download or addon installation is performed.
+script:
+  game:
+    exe: /home/rtfr/Games/Guild Wars 2/addons/LOADER_public/Gw2-Simple-Addon-Loader.exe
+    working_dir: /home/rtfr/Games/Guild Wars 2/addons/LOADER_public/
+    # exe: /home/rtfr/Games/Guild Wars 2/Gw2-64.exe
+    # working_dir: /home/rtfr/Games/Guild Wars 2/
+    # args: "-windowed"
+    prefix: /home/rtfr/Games/gw2-lutris/prefix
+    arch: win64
+  wine:
+    version: GE-Proton11-19
+    dxvk: true
+    fsr: false
+    # fsr: true
+    overrides:
+      d3d11: n,b
+  system:
+    gamescope: true
+    mangohud: true
+    gamescope_window_mode: "-f"
+    # Give the game a 1080p display and upscale the whole frame in Gamescope.
+    gamescope_game_res: "1920x1080"
+    gamescope_output_res: "2560x1440"
+    # gamescope_flags: "--backend wayland --expose-wayland -F fsr --fsr-sharpness 5"
+    gamescope_flags: "--backend wayland -F fsr --fsr-sharpness 5"
+    gamescope_flags: "-F fsr --fsr-sharpness 5"
+    env:
+      PROTONPATH: /home/rtfr/.local/share/Steam/compatibilitytools.d/GE-Proton11-19-x86_64
+      GAMEID: umu-default
+      PROTON_ENABLE_WAYLAND: "1"
+      # PROTON_ENABLE_WAYLAND: "1"
+      # WINE_FULLSCREEN_FSR_STRENGTH: "5"
+      # WINE_FULLSCREEN_FSR_CUSTOM_MODE: 1920x1080
+  installer:
+    - execute:
+        command: test -f "/home/rtfr/Games/Guild Wars 2/addons/LOADER_public/Gw2-Simple-Addon-Loader.exe"

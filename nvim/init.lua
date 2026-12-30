@@ -3,6 +3,11 @@ if vim.g.neovide then
     vim.o.guifont = "Cascadia Code:h10"
 end
 
+-- Plenary and Bufferline still call this alias on Neovim 0.13.
+if vim.nonnil then
+    vim.F.if_nil = vim.nonnil
+end
+
 require('util')
 require('lsp')
 require('git')
@@ -68,11 +73,12 @@ autocmd("BufWritePre", {
 })
 
 -- Highlight on yank
+local highlight_yank = vim.hl.hl_op or vim.hl.on_yank
 augroup("YankHighlight", { clear = true })
 autocmd("TextYankPost", {
     group = "YankHighlight",
     callback = function()
-        vim.highlight.on_yank({
+        highlight_yank({
             higroup = "IncSearch",
             timeout = 100,
         })

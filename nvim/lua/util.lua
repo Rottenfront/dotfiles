@@ -33,7 +33,10 @@ vim.cmd.colorscheme('base16-classic-dark')
 
 local hl = vim.api.nvim_set_hl
 
-hl(0, "Normal", { ctermfg = 7, bg = "NONE" })
+local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
+normal.bg = nil
+normal.ctermbg = nil
+hl(0, "Normal", normal)
 hl(0, "NormalNC", { link = "Normal" })
 hl(0, "NormalFloat", { link = "Normal" })
 hl(0, "SignColumn", { bg = "NONE" })

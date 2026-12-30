@@ -29,11 +29,11 @@
       url = "github:novvux/zapret-discord-youtube-nix.flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    fastflowlm = {
-      url = "path:/home/rtfr/dotfiles/nix-apps/fastflowlm";
+    helium = {
+      url = "path:/home/rtfr/dotfiles/nix-apps/helium";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
     mactahoe-icons = {
       url = "github:vinceliuice/MacTahoe-icon-theme";
       flake = false;
@@ -43,7 +43,6 @@
       url = "github:vinceliuice/Colloid-kde";
       flake = false;
     };
-
   };
 
   outputs =
@@ -67,6 +66,7 @@
             users.rtfr = import ./home;
           };
         }
+        ./shared.nix
       ];
       mkHost =
         modules:

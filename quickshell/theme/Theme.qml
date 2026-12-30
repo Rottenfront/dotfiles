@@ -2,9 +2,10 @@ pragma Singleton
 import QtQuick
 
 QtObject {
+    // Vicinae Inkwell palette adapted to Quickshell's color roles.
     readonly property int accentWidth: 3
     readonly property int antialiasingSamples: 4
-    readonly property color background: "#0e1514"
+    readonly property color background: "#0f1014"
     readonly property int barHeight: 34
     readonly property int barPadding: 20
     readonly property int barPaddingCompact: 16
@@ -29,8 +30,8 @@ QtObject {
     readonly property int durationQuick: 100
     readonly property int durationShort: 120
     readonly property int durationSlow: 650
-    readonly property color error: "#ffb4ab"
-    readonly property color error_container: "#93000a"
+    readonly property color error: "#ef8b82"
+    readonly property color error_container: "#532d2c"
     readonly property int fontBody: 12
     readonly property int fontCaption: 10
     readonly property int fontDisplay: 28
@@ -46,42 +47,42 @@ QtObject {
     readonly property int fontTitle: 20
     readonly property int iconBadgeSize: 36
     readonly property string icons: "Material Design Icons"
-    readonly property color inverse_on_surface: "#2b3231"
-    readonly property color inverse_primary: "#006a6a"
-    readonly property color inverse_surface: "#dde4e3"
+    readonly property color inverse_on_surface: surface_container_high
+    readonly property color inverse_primary: "#745822"
+    readonly property color inverse_surface: on_surface
     readonly property real letterSpacingWide: 2
     readonly property string materialIcons: "Material Icons"
     readonly property string mono: "Cascadia Code"
-    readonly property color on_background: "#dde4e3"
-    readonly property color on_error: "#690005"
-    readonly property color on_error_container: "#ffdad6"
-    readonly property color on_primary: "#003737"
-    readonly property color on_primary_container: "#9cf1f0"
-    readonly property color on_primary_fixed: "#002020"
-    readonly property color on_primary_fixed_variant: "#004f50"
-    readonly property color on_secondary: "#1b3534"
-    readonly property color on_secondary_container: "#cce8e7"
-    readonly property color on_secondary_fixed: "#051f1f"
-    readonly property color on_secondary_fixed_variant: "#324b4b"
-    readonly property color on_surface: "#dde4e3"
-    readonly property color on_surface_variant: "#bec9c8"
-    readonly property color on_tertiary: "#1c314b"
-    readonly property color on_tertiary_container: "#d3e4ff"
-    readonly property color on_tertiary_fixed: "#041c35"
-    readonly property color on_tertiary_fixed_variant: "#334863"
+    readonly property color on_background: on_surface
+    readonly property color on_error: "#381715"
+    readonly property color on_error_container: "#ffdbd6"
+    readonly property color on_primary: background
+    readonly property color on_primary_container: primary_fixed
+    readonly property color on_primary_fixed: background
+    readonly property color on_primary_fixed_variant: "#523b16"
+    readonly property color on_secondary: background
+    readonly property color on_secondary_container: secondary_fixed
+    readonly property color on_secondary_fixed: background
+    readonly property color on_secondary_fixed_variant: "#4a391f"
+    readonly property color on_surface: "#e7e5e4"
+    readonly property color on_surface_variant: "#b4b6bf"
+    readonly property color on_tertiary: background
+    readonly property color on_tertiary_container: tertiary_fixed
+    readonly property color on_tertiary_fixed: background
+    readonly property color on_tertiary_fixed_variant: "#264364"
     readonly property real windowOpacity: 0.95
     readonly property real opacityMuted: 0.6
     readonly property real opacitySecondary: 0.7
     readonly property real opacityStrong: 0.8
     readonly property real opacitySubtle: 0.3
-    readonly property color outline: "#889392"
-    readonly property color outline_variant: "#3f4948"
+    readonly property color outline: "#868b98"
+    readonly property color outline_variant: "#373842"
     readonly property int paddingLarge: 24
     readonly property int paddingSection: 20
-    readonly property color primary: "#80d5d4"
-    readonly property color primary_container: "#004f50"
-    readonly property color primary_fixed: "#9cf1f0"
-    readonly property color primary_fixed_dim: "#80d5d4"
+    readonly property color primary: "#b8944e"
+    readonly property color primary_container: "#44351d"
+    readonly property color primary_fixed: "#e6c384"
+    readonly property color primary_fixed_dim: primary
     readonly property int radiusCard: 16
     readonly property int radiusCompact: 6
     readonly property int radiusDialog: 28
@@ -94,15 +95,15 @@ QtObject {
     readonly property int radiusTiny: 2
     readonly property string sans: "PT Sans"
     readonly property color scrim: "#000000"
-    readonly property color secondary: "#b0cccb"
-    readonly property color secondary_container: "#324b4b"
-    readonly property color secondary_fixed: "#cce8e7"
-    readonly property color secondary_fixed_dim: "#b0cccb"
+    readonly property color secondary: "#c9a76e"
+    readonly property color secondary_container: "#3c3225"
+    readonly property color secondary_fixed: "#f1d3a3"
+    readonly property color secondary_fixed_dim: secondary
     readonly property real sectionLetterSpacing: 0.3
     readonly property color shadow: "#000000"
     readonly property int size: 13
     readonly property string sliderMono: mono
-    readonly property color source_color: "#000101"
+    readonly property color source_color: primary
     readonly property int spacingCompact: 6
     readonly property int spacingLarge: 12
     readonly property int spacingMedium: 10
@@ -113,27 +114,27 @@ QtObject {
     readonly property int spacingWide: 16
     readonly property int statCardHeight: 95
     readonly property int statCardWidth: 115
-    readonly property color statCritical: "#ef5350"
-    readonly property color statCriticalEnd: "#e53935"
+    readonly property color statCritical: error
+    readonly property color statCriticalEnd: "#b9543b"
     readonly property int statGraphHeight: 55
     readonly property int statGraphWidth: 95
-    readonly property color statWarning: "#ffa726"
-    readonly property color statWarningEnd: "#ff9800"
-    readonly property color surface: "#0e1514"
-    readonly property color surface_bright: "#343a3a"
-    readonly property color surface_container: "#1a2121"
-    readonly property color surface_container_high: "#252b2b"
-    readonly property color surface_container_highest: "#2f3636"
-    readonly property color surface_container_low: "#161d1d"
-    readonly property color surface_container_lowest: "#090f0f"
-    readonly property color surface_dim: "#0e1514"
-    readonly property color surface_tint: "#80d5d4"
-    readonly property color surface_variant: "#3f4948"
+    readonly property color statWarning: "#e9aa80"
+    readonly property color statWarningEnd: "#f0883e"
+    readonly property color surface: background
+    readonly property color surface_bright: outline_variant
+    readonly property color surface_container: "#15161b"
+    readonly property color surface_container_high: "#1b1c22"
+    readonly property color surface_container_highest: "#272831"
+    readonly property color surface_container_low: "#121318"
+    readonly property color surface_container_lowest: "#0c0d10"
+    readonly property color surface_dim: background
+    readonly property color surface_tint: primary
+    readonly property color surface_variant: outline_variant
     readonly property string symbols: "Symbols Nerd Font"
-    readonly property color tertiary: "#b3c8e8"
-    readonly property color tertiary_container: "#334863"
-    readonly property color tertiary_fixed: "#d3e4ff"
-    readonly property color tertiary_fixed_dim: "#b3c8e8"
+    readonly property color tertiary: "#8eb7e8"
+    readonly property color tertiary_container: "#243750"
+    readonly property color tertiary_fixed: "#cfe3ff"
+    readonly property color tertiary_fixed_dim: tertiary
     readonly property int timerInputHeight: 50
     readonly property int timerInputWidth: 70
     readonly property string timerMono: "monospace"

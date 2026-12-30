@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Services.SystemTray
 import qs.theme
 
@@ -71,7 +72,7 @@ RowLayout {
                     else if (mouse.button === Qt.MiddleButton)
                         modelData.secondaryActivate()
                     else if (mouse.button === Qt.RightButton && modelData.hasMenu) {
-                        const pos = mapToGlobal(width / 2, height)
+                        const pos = mapToItem(null, width / 2, height)
                         contextMenu.open(modelData.menu, pos.x, pos.y)
                     }
                 }
@@ -80,5 +81,7 @@ RowLayout {
     }
     TrayContextMenu {
         id: contextMenu
+
+        screen: trayRoot.QsWindow.window?.screen ?? null
     }
 }

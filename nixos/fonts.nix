@@ -57,7 +57,7 @@
 
       hinting = {
         enable = true;
-        style = "slight";
+        style = "full";
       };
 
       # antialias = true;

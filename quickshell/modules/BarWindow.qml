@@ -9,7 +9,6 @@ PanelWindow {
     readonly property ControlCenter controlCenter: controlCenterLoader.item as ControlCenter
 
     color: "transparent"
-    contentItem.opacity: Theme.windowOpacity
     exclusionMode: ExclusionMode.Ignore
     focusable: false
     implicitHeight: screen?.height ?? 0

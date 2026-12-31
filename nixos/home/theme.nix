@@ -14,9 +14,14 @@ let
     package = pkgs.colloid-gtk-theme;
     name = "Colloid-Dark";
   };
+  qtStyle = "Fusion";
+  tokamakDark = "TokamakDark";
   qtAppearance = {
     icon_theme = iconTheme;
-    style = "kvantum";
+    standard_dialogs = "xdgdesktopportal";
+    style = qtStyle;
+    custom_palette = true;
+    color_scheme_path = "${./tokamak/TokamakDark-qtct.conf}";
   };
   qtPlatformTheme = "qt5ct:qt6ct";
 in
@@ -43,13 +48,14 @@ in
 
     platformTheme.name = "qtct";
 
-    style.name = "kvantum";
+    style.name = qtStyle;
     qt5ctSettings.Appearance = qtAppearance;
     qt6ctSettings.Appearance = qtAppearance;
 
-    kvantum = {
-      enable = true;
-      settings.General.theme = "ColloidDark";
+    kde.settings.kdeglobals = {
+      Icons.Theme = iconTheme;
+      General.ColorScheme = tokamakDark;
+      UiSettings.ColorScheme = tokamakDark;
     };
   };
 
@@ -62,7 +68,10 @@ in
     pkgs.qt6Packages.qtsvg
   ];
 
-  xdg.configFile."Kvantum/Colloid".source = "${inputs.colloid-kde}/Kvantum/Colloid";
+  xdg.dataFile = {
+    "color-schemes/TokamakDark.colors".source = ./tokamak/TokamakDark.colors;
+    "color-schemes/TokamakLight.colors".source = ./tokamak/TokamakLight.colors;
+  };
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";

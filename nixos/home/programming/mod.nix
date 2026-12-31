@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   pkgs,
   ...
 }:
@@ -45,6 +46,7 @@
     pyright
     tree-sitter # parser generation for nvim-treesitter
     nixfmt
+    inputs.nib.packages.${stdenv.hostPlatform.system}.default
     vscode-json-languageserver
 
     codex

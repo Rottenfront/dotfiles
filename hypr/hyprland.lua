@@ -58,7 +58,7 @@ hl.bind(mods.super .. mods.shift .. "N", (hl.dsp.exec_cmd('qs ipc call routes to
 hl.bind(mods.super .. "M", (hl.dsp.exec_cmd('qs ipc call music toggle')))
 hl.bind(mods.super .. mods.ctrl .. "L", (hl.dsp.exec_cmd('qs --no-duplicate -p ~/.config/quickshell/Lock.qml')))
 hl.bind(mods.super .. "T", (hl.dsp.exec_cmd('ghostty')))
-hl.bind(mods.super .. mods.shift .. "T", (hl.dsp.exec_cmd('thunar')))
+hl.bind(mods.super .. mods.shift .. "T", (hl.dsp.exec_cmd('dolphin')))
 hl.bind(mods.super .. mods.shift .. "E", (hl.dsp.exec_cmd('throne')))
 hl.bind(mods.super .. mods.shift .. "B", (hl.dsp.exec_cmd('helium')))
 hl.bind(mods.super .. mods.shift .. "I", (hl.dsp.exec_cmd('chrome')))

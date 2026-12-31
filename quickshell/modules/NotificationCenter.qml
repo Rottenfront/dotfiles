@@ -53,7 +53,7 @@ Item {
 
         border.color: Theme.outline_variant
         border.width: 1
-        color: Theme.surface_container_low
+        color: Theme.frost
         height: parent.height
         width: Math.min(root.notificationCenterWidth, parent.width)
         x: parent.width - width * root.slideProgress

@@ -25,6 +25,10 @@
       url = "github:PepsiCommunity/cintec";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zapret = {
       url = "github:novvux/zapret-discord-youtube-nix.flake";
       inputs.nixpkgs.follows = "nixpkgs";

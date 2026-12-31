@@ -31,11 +31,12 @@
       xdg-desktop-portal-hyprland
       xdg-desktop-portal-gtk
     ];
-    config = {
-      hyprland.preferred = [
+    config.hyprland = {
+      default = [
         "hyprland"
         "gtk"
       ];
+      "org.freedesktop.impl.portal.FileChooser" = "gtk";
     };
   };
 

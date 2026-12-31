@@ -1,5 +1,14 @@
-{ inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  dolphinGlobalView = "${config.xdg.dataHome}/dolphin/view_properties/global";
+in
 {
   home.packages =
     with pkgs;
@@ -32,6 +41,9 @@
 
       rnote
 
+      codex
+      chatgpt
+
       cabextract
 
       inputs.helium.packages.${stdenv.hostPlatform.system}.default
@@ -42,6 +54,30 @@
       kdePackages.kio-extras
       kdePackages.kio-fuse
     ];
+
+  qt.kde.settings.dolphinrc = {
+    General.GlobalViewProps = true;
+    DetailsMode = {
+      IconSize = 16;
+      PreviewSize = 16;
+    };
+  };
+
+  home.activation.dolphinView = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    dolphinViewDir=${lib.escapeShellArg dolphinGlobalView}
+    dolphinViewFile="$dolphinViewDir/.directory"
+    run mkdir -p "$dolphinViewDir"
+
+    # Dolphin can store the global view in an extended attribute.
+    if ! ${lib.getExe pkgs.gnugrep} -Eq '^\[(Dolphin|Settings)\]' "$dolphinViewFile" 2>/dev/null &&
+      dolphinSavedView="$("${lib.getBin pkgs.attr}/bin/getfattr" --only-values -n 'user.kde.fm.viewproperties#1' "$dolphinViewDir" 2>/dev/null)" &&
+      [[ -n "$dolphinSavedView" ]]; then
+      run ${pkgs.runtimeShell} -c 'printf "\n%s\n" "$1" >> "$2"' bash "$dolphinSavedView" "$dolphinViewFile"
+    fi
+
+    # ViewMode=1 selects Details.
+    run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file "$dolphinViewFile" --group Dolphin --key ViewMode 1
+  '';
 
   programs = {
     chromium.enable = true;

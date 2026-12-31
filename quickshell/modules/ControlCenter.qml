@@ -35,7 +35,7 @@ Item {
     Rectangle {
         id: panel
 
-        color: Theme.surface_container_low
+        color: Theme.frost
         height: parent.height
         layer.enabled: true
         width: controlCenter.controlCenterWidth

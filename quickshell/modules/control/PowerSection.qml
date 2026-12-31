@@ -41,14 +41,6 @@ ColumnLayout {
         columns: 2
         rowSpacing: Theme.spacingSection
 
-        ActionButton {
-            Layout.columnSpan: 2
-            buttonColor: Theme.secondary_container
-            icon: "󰌾"
-            label: "Lock"
-
-            onClicked: root.commandRequested(["quickshell", "--no-duplicate", "-p", Config.lockScreen])
-        }
 
         ActionButton {
             buttonColor: Theme.error_container
@@ -72,11 +64,11 @@ ColumnLayout {
             onClicked: root.commandRequested(["systemctl", "suspend"])
         }
         ActionButton {
-            buttonColor: Theme.tertiary_container
-            icon: "󰍃"
-            label: "Log Out"
+            buttonColor: Theme.secondary_container
+            icon: "󰌾"
+            label: "Lock"
 
-            onClicked: root.commandRequested(["sh", "-c", "loginctl terminate-user \"$USER\""])
+            onClicked: root.commandRequested(["quickshell", "--no-duplicate", "-p", Config.lockScreen])
         }
     }
 }

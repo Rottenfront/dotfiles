@@ -57,7 +57,7 @@
     }@inputs:
 
     let
-      commonModules = [
+      commonModules = home-manager: [
         inputs.zapret.nixosModules.default
         inputs.bootvine.nixosModules.default
         inputs.artcraft.nixosModules.default
@@ -73,17 +73,17 @@
         ./shared.nix
       ];
       mkHost =
-        modules:
+        nixpkgs: home-manager: modules:
         nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
-          modules = commonModules ++ modules;
+          modules = commonModules home-manager ++ modules;
         };
     in
     {
       nixosConfigurations = {
-        aorus = mkHost [ ./aorus.nix ];
-        zenbook = mkHost [
+        aorus = mkHost nixpkgs home-manager [ ./aorus.nix ];
+        zenbook = mkHost nixpkgs home-manager [
           inputs.ayuz.nixosModules.default
           ./zenbook.nix
         ];

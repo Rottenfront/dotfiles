@@ -10,26 +10,43 @@ let
     inherit pkgs inputs;
   };
   iconTheme = "MacTahoe-dark";
-  colloidGtk = {
-    package = pkgs.colloid-gtk-theme;
-    name = "Colloid-Dark";
+  tokamakPalette = import ./tokamak/palette.nix { inherit lib; };
+  tokamakGtk = pkgs.callPackage ../packages/tokamak-gtk.nix { palette = tokamakPalette; };
+  mactahoeKde = pkgs.fetchzip {
+    url = "https://codeload.github.com/vinceliuice/MacTahoe-kde/tar.gz/cbf6a1f71b591d143184855d62f6272ce533e7c3";
+    hash = "sha256-atdHgr9pCfg/VE8GGWF+4MZu6nRmVCz9TiylVATAwzs=";
   };
-  qtStyle = "Fusion";
-  tokamakDark = "TokamakDark";
+  mactahoePalette = import ./tokamak/palette.nix {
+    inherit lib;
+    # This file mirrors the color scheme from the same revision as the Kvantum assets.
+    colorFile = ./mactahoe/MacTahoeDark.colors;
+  };
+  gtkTheme = {
+    package = tokamakGtk;
+    name = tokamakGtk.themeName;
+  };
+  qtTheme = "MacTahoeDark";
+  qtStyle = "kvantum";
   qtAppearance = {
     icon_theme = iconTheme;
     standard_dialogs = "xdgdesktopportal";
     style = qtStyle;
-    custom_palette = true;
-    color_scheme_path = "${./tokamak/TokamakDark-qtct.conf}";
   };
   qtPlatformTheme = "qt5ct:qt6ct";
+
+  # Home Manager updates individual KConfig keys. Clear keys specific to the old scheme.
+  colorGroups = lib.filterAttrs (
+    group: _: lib.hasPrefix "Colors:" group || lib.hasPrefix "ColorEffects:" group || group == "KDE"
+  );
+  kdePalette = lib.recursiveUpdate (lib.mapAttrsRecursive (_: _: null) (
+    colorGroups tokamakPalette.settings
+  )) (colorGroups mactahoePalette.settings // { inherit (mactahoePalette.settings) WM; });
 in
 {
   gtk = {
     enable = true;
-    theme = colloidGtk;
-    gtk4.theme = colloidGtk;
+    theme = gtkTheme;
+    gtk4.theme = gtkTheme;
     colorScheme = "dark";
 
     iconTheme = {
@@ -38,7 +55,7 @@ in
     };
 
     font = {
-      name = "Sofia Sans";
+      name = "Sans";
       size = 11;
     };
   };
@@ -52,10 +69,18 @@ in
     qt5ctSettings.Appearance = qtAppearance;
     qt6ctSettings.Appearance = qtAppearance;
 
-    kde.settings.kdeglobals = {
+    kvantum = {
+      enable = true;
+      settings.General.theme = qtTheme;
+    };
+
+    kde.settings.kdeglobals = kdePalette // {
       Icons.Theme = iconTheme;
-      General.ColorScheme = tokamakDark;
-      UiSettings.ColorScheme = tokamakDark;
+      General = {
+        ColorScheme = qtTheme;
+        TintFactor = null;
+      };
+      UiSettings.ColorScheme = qtTheme;
     };
   };
 
@@ -68,14 +93,16 @@ in
     pkgs.qt6Packages.qtsvg
   ];
 
+  xdg.configFile."Kvantum/MacTahoe".source = "${mactahoeKde}/Kvantum/MacTahoe";
   xdg.dataFile = {
+    "color-schemes/MacTahoeDark.colors".source = ./mactahoe/MacTahoeDark.colors;
     "color-schemes/TokamakDark.colors".source = ./tokamak/TokamakDark.colors;
     "color-schemes/TokamakLight.colors".source = ./tokamak/TokamakLight.colors;
   };
 
   dconf.settings."org/gnome/desktop/interface" = {
     color-scheme = "prefer-dark";
-    gtk-theme = colloidGtk.name;
+    gtk-theme = gtkTheme.name;
     icon-theme = iconTheme;
   };
 

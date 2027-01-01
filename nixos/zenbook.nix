@@ -2,13 +2,23 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
+let
+  aic8800d80 = config.boot.kernelPackages.callPackage ./packages/aic8800d80.nix { };
+in
 {
   hardware.cpu.amd.ryzen-smu.enable = true;
   networking.hostName = "zenbook";
+
+  boot.extraModulePackages = [ aic8800d80 ];
+  hardware.firmware = [ aic8800d80.firmware ];
+
+  # Eject the dongle's virtual driver disk so its firmware loader can bind.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTRS{idVendor}=="a69c", ATTRS{idProduct}=="5721", RUN+="${lib.getBin pkgs.util-linux}/bin/eject /dev/%k"
+  '';
 
   fileSystems."/".options = [ "compress=zstd:3" ];
 

@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798538790,
-        "narHash": "sha256-7iTCvxrQ/WPKMmQH7OU3cJFBVJerXV4e5oCk74xOazQ=",
+        "lastModified": 1798747577,
+        "narHash": "sha256-2qd7I2K9pEKQy/0NAcz2ChEc+ZQZ+RLKSgTnGZnjc5M=",
         "owner": "devitek",
         "repo": "artcraft-nixos",
-        "rev": "962e58b8b79d578733c602405d4dd9bc68a91c1e",
+        "rev": "a238552cca9aac14c132bd4656f63c3baddb37a5",
         "type": "github"
       },
       "original": {
@@ -289,11 +289,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798725720,
-        "narHash": "sha256-LxMK4VI5X5ecCoctEW6IdfDiTfT/nlkILKm9k/a6RUQ=",
+        "lastModified": 1798752157,
+        "narHash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "5a4fa6de6bab5d47ffa35b1379f5bf6237b8470c",
+        "rev": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
         "type": "github"
       },
       "original": {
